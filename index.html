@@ -1,595 +1,88 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flávia Maria · Graphic designer</title>
-<meta name="description" content="Flávia Maria, visual identity designer in Brazil. Brands made with care for small businesses.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Homemade+Apple&family=Sacramento&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: light, close, a little humor
-   IDEA: the designer's desk seen from above, with pieces you can drag
-   PICTURE: collage of real work and objects around the name
-   COLOUR and TYPE: cream #FFFAF5, warm greys, orange cursors · IBM Plex Mono + Sacramento
-   LAYOUT: full-screen hero, then a narrow column with sections marked by symbols */
-:root{--bg:#FFFAF5;--card:#FCF7F2;--line:#EFE6DC;--ink:#1A1918;--text:#47443F;--soft:#69645E;--mute:#8F8D8C;--orange:#F76240;--sage:#5E7159}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--soft);font:15px/1.75 "IBM Plex Mono",ui-monospace,monospace;overflow-x:clip}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
-/* hero / desk */
-.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
-.desk{position:absolute;inset:0}
-.pc{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:translate(var(--dx,0px),calc(var(--dy,0px) + var(--lift,0px))) rotate(var(--r)) scale(calc(var(--sc,1) * var(--hs,1)));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),filter .25s;filter:drop-shadow(0 10px 14px #2E2A2830) drop-shadow(0 2px 3px #2E2A2822)}
-@media(hover:hover){.pc:hover{--lift:-10px;--hs:1.04;filter:drop-shadow(0 22px 24px #2E2A2838) drop-shadow(0 4px 6px #2E2A2822)}}
-.pc.drag{--lift:0px;--hs:1;cursor:grabbing;transition:filter .25s;--sc:1.05;filter:drop-shadow(0 26px 28px #2E2A283d) drop-shadow(0 4px 6px #2E2A2822)}
-.pc.sel{outline:1.5px solid #F7624088;outline-offset:4px}
-.pc img,.pc svg{display:block;width:100%;height:auto;pointer-events:none}
-.print{background:#fff;padding:9px 9px 30px}
-.print figcaption{position:absolute;left:12px;bottom:6px;font-family:Caveat,cursive;font-size:19px;color:#2E2A28}
-.tape{position:absolute;width:74px;height:22px;background:#EADBB8cc;top:-10px;left:50%;transform:translateX(-50%) rotate(-4deg)}
-.postit{background:#F7E27B;padding:18px 16px 22px;font-family:Caveat,cursive;font-size:25px;line-height:1.05;color:#2E2A28;aspect-ratio:1}
-.postit small{display:block;font-size:17px;margin-top:8px;opacity:.75}
-.bcard{aspect-ratio:1.7;background:#224B5B;display:grid;place-items:center;border-radius:4px}
-.bcard img{width:34%!important}
-.tag{background:#8E3E24;border-radius:6px 6px 10px 10px;padding:34px 16px 18px;position:relative;aspect-ratio:.62;display:flex;align-items:center}
-.tag::before{content:"";position:absolute;top:12px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px #0005}
-.chips{display:flex;gap:6px;background:#fff;padding:8px}
-.chips div{flex:1}
-.chips i{display:block;aspect-ratio:.9}
-.chips span{display:block;font:500 9px/1.3 "IBM Plex Mono",monospace;color:#2E2A28;padding:5px 2px 2px}
-.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;text-align:center;width:min(560px,90vw);pointer-events:none}
-.center a,.center button{pointer-events:auto}
-.name{font-family:"Homemade Apple",cursive;font-size:clamp(42px,5.6vw,80px);line-height:1.5;letter-spacing:0;color:var(--ink);margin:0;font-weight:400}
-.role{display:inline-block;margin:14px 0 2px;color:var(--ink);font-size:15px}
-.verb{display:block;font-style:italic;font-size:12px;color:var(--soft)}
-.tagline{margin:16px auto 0;max-width:430px;color:var(--text);font-size:15px;line-height:1.6}
-.dock{display:inline-flex;gap:8px;margin-top:26px;padding:6px;border-radius:14px;background:#ffffffb3;box-shadow:inset 0 0 0 1px var(--line),0 8px 24px -14px #2E2A2855;backdrop-filter:blur(8px)}
-.dock a,.dock button{border:0;padding:0;cursor:pointer;font:inherit;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none;transition:transform .2s}
-.dock a:hover,.dock button:hover{transform:translateY(-4px) scale(1.06)}
-.dk[aria-pressed=true],.dk[aria-expanded=true]{background:var(--ink)!important;color:#fff!important}
-.dk{position:relative}
-.dk[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 12px);transform:translate(-50%,-4px) scale(.94);padding:5px 10px;border-radius:7px;background:var(--ink);color:#fff;font:500 11px/1.2 "IBM Plex Mono",monospace;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .2s cubic-bezier(.2,.9,.25,1.2)}
-.dk[data-tip]::before{content:"";position:absolute;left:50%;top:calc(100% + 8px);width:8px;height:8px;margin-left:-4px;background:var(--ink);transform:translateY(-4px) rotate(45deg);opacity:0;pointer-events:none;transition:opacity .15s,transform .2s}
-.dk:hover::after,.dk:focus-visible::after{opacity:1;transform:translate(-50%,0) scale(1)}
-.dk:hover::before,.dk:focus-visible::before{opacity:1;transform:translateY(0) rotate(45deg)}
-.dk[aria-expanded=true]::after,.dk[aria-expanded=true]::before{opacity:0!important}
-.dk .eq{display:none;gap:2px;align-items:flex-end;height:16px}
-.dk .eq i{width:3px;background:currentColor;border-radius:2px;animation:eq 1s ease-in-out infinite}
-.dk .eq i:nth-child(2){animation-delay:-.3s}.dk .eq i:nth-child(3){animation-delay:-.6s}.dk .eq i:nth-child(4){animation-delay:-.15s}
-@keyframes eq{0%,100%{height:4px}50%{height:15px}}
-.dk[aria-pressed=true] .ic-note{display:none}.dk[aria-pressed=true] .eq{display:flex}
-/* mac windows */
-.win{position:fixed;z-index:70;background:#FFFAF5f2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:12px;box-shadow:0 0 0 1px #2E2A281f,0 30px 70px -20px #2E2A2866,0 8px 20px -10px #2E2A2840;opacity:0;transform:scale(.96) translateY(8px);transform-origin:var(--ox,50%) var(--oy,100%);transition:opacity .2s,transform .28s cubic-bezier(.2,.9,.25,1.1);pointer-events:none;color:var(--text)}
-.win.open{opacity:1;transform:none;pointer-events:auto}
-.win-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
-.win-bar:active{cursor:grabbing}
-.lights{display:flex;gap:7px}
-.lights button,.lights i{width:12px;height:12px;border-radius:50%;border:0;padding:0;display:block}
-.lights button{background:#FF5F57;cursor:pointer;color:#7a1a12;font:700 9px/12px system-ui;text-align:center}
-.lights button:hover::after{content:"×"}
-.lights i:nth-child(2){background:#FEBC2E}.lights i:nth-child(3){background:#28C840}
-.win-title{flex:1;text-align:center;font-size:12px;color:var(--soft);margin-right:48px}
-#winProjects{left:50%;top:50%;width:min(680px,92vw);margin-left:calc(min(680px,92vw)/-2);margin-top:-220px}
-.finder{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:22px 14px;padding:24px 20px 26px;max-height:min(60vh,460px);overflow:auto}
-.fi{background:none;border:0;padding:8px 6px;border-radius:10px;cursor:pointer;font:inherit;color:inherit;text-align:center;transition:background .15s}
-.fi:hover,.fi:focus-visible{background:#2E2A280d}
-.fi .tile{width:96px;height:96px;margin:0 auto 10px;border-radius:14px;display:grid;place-items:center;box-shadow:0 10px 18px -10px #2E2A2877;transition:transform .2s}
-.fi:hover .tile{transform:translateY(-3px) rotate(-2deg)}
-.fi .tile img{max-width:64%;max-height:64%}
-.fi b{display:block;font-weight:500;font-size:13px;color:var(--ink);line-height:1.3}
-.fi small{display:block;font-size:11px;color:var(--mute);line-height:1.35;margin-top:2px}
-.win-foot{padding:9px 14px;border-top:1px solid var(--line);font-size:11px;color:var(--mute)}
-#winSocial{width:280px}
-.soc{list-style:none;margin:0;padding:8px}
-.soc a,.soc span.row-s{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:8px;text-decoration:none;font-size:13px;color:var(--ink)}
-.soc a:hover,.soc a:focus-visible{background:var(--orange);color:#fff}
-.soc a:hover small,.soc a:focus-visible small{color:#ffffffcc}
-.soc .ico{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff}
-.soc .ico svg{width:17px;height:17px}
-.soc small{margin-left:auto;font-size:11px;color:var(--mute)}
-.soc .row-s{opacity:.5;cursor:default}
-.cur.press svg{transform:scale(.82);transform-origin:2px 2px}
-.cur svg{transition:transform .12s}
-.dock svg{width:22px;height:22px}
-.dock a.wa{background:var(--sage);color:#fff;box-shadow:0 0 0 0 #5E715966;animation:breathe 3.2s ease-in-out infinite}
-@keyframes breathe{50%{box-shadow:0 0 0 8px #5E715900,0 6px 22px 2px #5E715966}}
-.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-family:Caveat,cursive;font-size:20px;color:var(--mute);z-index:5;white-space:nowrap}
-/* cursors */
-.cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;display:flex;align-items:flex-start;gap:2px;transition:opacity .3s}
-.cur svg{width:16px;height:16px}
-.cur b{margin-top:12px;font:500 12px/1 "IBM Plex Mono",monospace;color:#fff;background:var(--orange);padding:6px 10px;border-radius:999px}
-.cur.me{opacity:0}
-.cur.fla{position:absolute;z-index:1;opacity:.75}
-.cur.fla svg{width:12px;height:12px}
-.cur.fla b{background:var(--sage);font-size:10px;padding:4px 8px;margin-top:9px}
-.pc{z-index:2}
-@media(hover:none){.cur{display:none}}
-/* column */
-main.col{max-width:680px;margin:0 auto;padding:40px 22px 40px}
-main.col section{padding:46px 0}
-h2{font:500 18px/1.4 "IBM Plex Mono",monospace;color:var(--ink);margin:0 0 20px}
-p{margin:0 0 14px}
-.inline-logo{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-family:"Homemade Apple",cursive;font-size:15px;vertical-align:-2px}
-/* project list */
-.list{display:grid;gap:12px}
-.row{display:flex;align-items:center;gap:16px;padding:12px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;cursor:pointer;border:0;font:inherit;color:inherit;text-align:left;width:100%;max-width:400px;transition:transform .25s,box-shadow .25s}
-.row:hover{transform:translateX(4px);box-shadow:inset 0 0 0 1px #E2D6C9,0 10px 24px -18px #2E2A2866}
-.dolist{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
-.dolist li{padding:10px 0;border-top:1px dashed var(--line);color:var(--ink);font-size:14px}
-.dolist span{color:var(--orange);margin-right:12px;font-size:12px}
-@media(max-width:560px){.dolist{grid-template-columns:1fr}}
-.more{margin-top:16px;background:none;border:0;padding:0 0 1px;font:inherit;font-size:13px;color:var(--ink);border-bottom:1px solid var(--ink);cursor:pointer}
-.more:hover{color:var(--orange);border-color:var(--orange)}
-.more span{display:inline-block;transition:transform .2s}.more:hover span{transform:translateX(3px)}
-/* polaroid stack on project hover */
-.row{position:relative}
-.stack{position:absolute;left:calc(100% + 28px);top:50%;width:250px;height:250px;margin-top:-125px;pointer-events:none;opacity:0;transform:translateX(-10px) scale(.96);transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.25,1.1)}
-.row:hover .stack,.row:focus-visible .stack{opacity:1;transform:none}
-.pola{position:absolute;inset:0;border-radius:10px;overflow:hidden;box-shadow:0 16px 30px -16px #2E2A2880,0 2px 5px #2E2A281a;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
-.pola .ph{width:100%;height:100%;background:#eee center/cover no-repeat;display:grid;place-items:center}
-.pola .ph img{width:56%;height:auto}
-.pola[data-pos="0"]{z-index:3;transform:rotate(-2deg)}
-.pola[data-pos="1"]{z-index:2;transform:translate(9px,5px) rotate(3deg)}
-.pola[data-pos="2"]{z-index:1;transform:translate(-7px,9px) rotate(-5deg)}
-.pola[data-pos="3"],.pola[data-pos="4"],.pola[data-pos="5"]{z-index:0;transform:translate(2px,12px) rotate(2deg)}
-.pola.out{z-index:4!important;transform:translate(150px,-10px) rotate(9deg)!important}
-@media(max-width:1200px),(hover:none){.stack{display:none}}
-.thumb{flex:none;width:52px;height:52px;border-radius:10px;display:grid;place-items:center;overflow:hidden}
-.thumb img{max-width:72%;max-height:72%}
-.row b{display:block;font-weight:500;color:var(--ink);font-size:15px}
-.row span{font-size:13px;color:var(--soft)}
-.go{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
-.go:hover{color:var(--orange);border-color:var(--orange)}
-.foot{font-size:12px;color:var(--mute);padding:20px 0 60px}
-.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
-/* case */
-.case{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .5s cubic-bezier(.2,.7,.2,1);visibility:hidden}
-.case.open{transform:none;visibility:visible}
-.case .bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:var(--bg);border-bottom:1px solid var(--line)}
-.place{text-align:center;padding:10px 20px 48px}
-.place a{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);text-decoration:none;transition:color .2s}
-.place a:hover{color:var(--orange)}
-.place svg{width:18px;height:18px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.place a:hover svg{transform:rotate(180deg)}
-.case .bar button{font:inherit;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:40px}
-.case-in{max-width:900px;margin:0 auto;padding:40px 22px 90px}
-.case-in img{width:100%;display:block;border-radius:10px;margin:18px 0}
-.case-line{color:var(--soft);margin:6px 0 26px}
-.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:0 0 24px;padding:22px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
-.story b,.delivered b{display:block;color:var(--orange);font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
-.story p{margin:0;color:var(--text);font-size:14px;line-height:1.75}
-.delivered{font-size:14px;color:var(--text);margin:0 0 18px}
-@media(max-width:760px){.story{grid-template-columns:1fr}}
-.case-in h3{font:400 34px/1.6 "Homemade Apple",cursive;color:var(--ink);margin:0}
-@media(max-width:1240px){.pc{--sc:.8}.pc.md-hide{display:none}}
-@media(max-width:900px){.pc.sm-hide{display:none}}
-@media(max-width:760px){
-  .hero{height:auto;min-height:0;padding:270px 0 40px}
-  .desk{height:260px;bottom:auto}
-  .pc{left:var(--mx);top:var(--my);width:calc(var(--w) * .62);pointer-events:none;--sc:1}
-  .pc.xs-hide{display:none}
-  .center{position:relative;left:auto;top:auto;transform:none;margin:0 auto}
-  .hint{display:none}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
-</head>
-<body>
-<header class="hero" aria-label="Introduction">
-    <div class="desk" id="desk" aria-hidden="true">
-      <div class="cur fla" id="fla" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z" fill="#5E7159"/></svg><b>Flávia</b></div>
-      <div class="pc" style="--x:2%;--y:10%;--w:300px;--r:-6deg;--mx:-8%;--my:24px"><img src="img/desk2/notebook.png" alt=""></div>
-      <div class="pc xs-hide" style="--x:3%;--y:58%;--w:180px;--r:-12deg;--mx:0;--my:0"><img src="img/desk2/bow.png" alt=""></div>
-      <div class="pc sm-hide" style="--x:15%;--y:70%;--w:230px;--r:8deg;--mx:0;--my:0"><img src="img/desk2/tray.png" alt=""></div>
-      <div class="pc sm-hide" style="--x:9%;--y:44%;--w:220px;--r:-28deg;--mx:0;--my:0">
-        <svg viewBox="0 0 300 30"><defs><linearGradient id="pw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F2D7A6"/><stop offset="1" stop-color="#D9B377"/></linearGradient></defs><polygon points="0,15 34,5 34,25" fill="#E9C99A"/><polygon points="0,15 11,11.8 11,18.2" fill="#2E2A28"/><rect x="34" y="5" width="220" height="20" fill="#5E7159"/><rect x="34" y="5" width="220" height="7" fill="#7A8E74"/><rect x="254" y="4" width="22" height="22" fill="#C9C3B6"/><rect x="276" y="5" width="22" height="20" rx="4" fill="#E79A90"/></svg></div>
-      <div class="pc sm-hide" style="--x:22%;--y:3%;--w:150px;--r:10deg;--mx:0;--my:0"><img src="img/desk2/flower.png" alt=""></div>
-      <div class="pc" style="--x:80%;--y:5%;--w:160px;--r:-4deg;--mx:68%;--my:6px"><img src="img/desk2/candle.png" alt=""></div>
-      <div class="pc" style="--x:73%;--y:38%;--w:170px;--r:-6deg;--mx:40%;--my:128px"><img src="img/desk2/cat.png" alt=""></div>
-      
-      <div class="pc xs-hide" style="--x:80%;--y:70%;--w:170px;--r:-10deg;--mx:70%;--my:140px"><img src="img/desk2/earphones.png" alt=""></div>
-    </div>
-    <div class="center">
-      <h1 class="name">Flávia Maria</h1>
-      <span class="role">Graphic Designer</span>
-      <p class="tagline">visual identities for small businesses that want to be remembered and look as professional as they are.</p>
-      <nav class="dock" aria-label="Shortcuts">
-        <button class="dk" id="btnMusic" aria-pressed="false" aria-label="Play music" data-tip="music"><svg class="ic-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
-        <button class="dk" id="btnProjects" aria-expanded="false" aria-controls="winProjects" aria-label="Open projects" data-tip="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7h7l2 2h9v10H3z"/></svg></button>
-        <button class="dk" id="btnSocial" aria-expanded="false" aria-controls="winSocial" aria-label="Open social links" data-tip="socials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button>
-      </nav>
-    </div>
-    <p class="hint" aria-hidden="true">psst: you can drag things around the desk ↝</p>
-</header>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flamakesdesign | Home</title>
+    <meta name="description" content="Portfólio criativo da Flamakesdesign." />
+    <link rel="icon" type="image/png" href="static/favicon@3x.png" />
+    <link rel="stylesheet" href="static/styles.css" />
+  </head>
+  <body data-title-pt="Flamakesdesign | Home" data-title-en="Flamakesdesign | Home">
+    <header class="site-wrap topbar">
+      <a class="logo-link" href="index.html" aria-label="Voltar para home">
+        <img src="static/flamakesdesign.png" alt="Logo Fla makes design" />
+      </a>
+      <div class="lang-switch" role="group" aria-label="Selecionar idioma">
+        <button class="lang-btn is-active" data-lang="pt" type="button">PT</button>
+        <button class="lang-btn" data-lang="en" type="button">ENG</button>
+      </div>
+    </header>
 
-<main class="col">
-  <section aria-labelledby="h-do">
-    <h2 id="h-do">What I design ✎</h2>
-    <p>Brands from the first sketch to every place they live.</p>
-    <ul class="dolist">
-      <li><span>01</span>Logos and symbols</li>
-      <li><span>02</span>Color and type systems</li>
-      <li><span>03</span>Brand guidelines</li>
-      <li><span>04</span>Patterns and graphic elements</li>
-      <li><span>05</span>Stationery and signage</li>
-      <li><span>06</span>Social media kits</li>
-    </ul>
-  </section>
+    <main class="site-wrap main-home">
+      <section class="hero-box" id="pierreBox">
+        <div class="pierre-speech" id="pierreSpeech" aria-live="polite">
+          <button class="speech-close" id="pierreSpeechClose" type="button" aria-label="Fechar balão">
+            x
+          </button>
+          <p id="pierreSpeechText"></p>
+          <p class="speech-hint" data-i18n="home.speechHint">você pode fechar esta aba no x</p>
+        </div>
+        <div class="pierre-wrap">
+          <img
+            id="pierreCharacter"
+            src="static/pierre.png"
+            alt="Ilustração do Pierre"
+            role="button"
+            tabindex="0"
+            aria-label="Clique no Pierre para uma mensagem"
+          />
+        </div>
+      </section>
 
-  <section id="projects" aria-labelledby="h-proj">
-    <h2 id="h-proj">Recent projects ▶</h2>
-    <div class="list" id="list"></div>
-    <button class="more" id="moreProjects">more projects <span aria-hidden="true">→</span></button>
-  </section>
+      <div class="home-nav-wrap">
+        <nav class="nav-grid" aria-label="Navegação principal">
+          <a class="nav-card" href="sobre.html" data-i18n="nav.about">sobre mim</a>
+          <a class="nav-card" href="portfolio.html" data-i18n="nav.portfolio">portfólio</a>
+          <a class="nav-card" href="servicos.html" data-i18n="nav.services">serviços</a>
+          <a class="nav-card" href="processo.html" data-i18n="nav.process">processo</a>
+          <a class="nav-card" href="loja.html" data-i18n="nav.shop">loja</a>
+          <a class="nav-card" href="contato.html" data-i18n="nav.contact">contato</a>
+        </nav>
+        <div class="home-nav-under">
+          <p class="home-mini-note">Flamakesdesign, 2026. :)</p>
+          <div class="home-social-icons" aria-label="Redes sociais">
+            <a href="https://wa.link/auk0r0" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <img src="static/whatsapp.png" alt="" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/flamakesdesign"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <img src="static/linkedin.png" alt="" />
+            </a>
+            <a href="https://www.instagram.com/flavi.dsg/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <img src="static/instagram.png" alt="" />
+            </a>
+            <a href="mailto:flaviamsara@gmail.com" aria-label="Gmail">
+              <img src="static/gmail.png" alt="" />
+            </a>
+            <a href="https://x.com/Flamakesdesign" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <img src="static/twitter.png" alt="" />
+            </a>
+            <a href="https://www.behance.net/mariaaraujo37" target="_blank" rel="noopener noreferrer" aria-label="Behance">
+              <img src="static/behance.png" alt="" />
+            </a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <img src="static/youtube.png" alt="" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
 
-  <section id="about" aria-labelledby="h-about">
-    <h2 id="h-about">About ⌘</h2>
-    <p>I’m a visual identity designer in Brazil. I work from home, calmly and with attention to every detail, so your brand looks like your business and not like a ready-made template.</p>
-    <p>Besides design, I study programming and work with marketing and social media. That’s why I think about where a brand will live from day one: on Instagram, on packaging, on a storefront and on a website.</p>
-    <p style="color:var(--ink)">I make brands so people remember you ♡</p>
-    <p class="foot"><a href="mailto:flaviamsara@gmail.com">Email</a> | <a href="https://www.linkedin.com/in/flamakesdesign" target="_blank" rel="noopener">LinkedIn</a> | <a href="https://instagram.com/flavidsg" target="_blank" rel="noopener">Instagram</a> | <a class="wa-link" href="#">WhatsApp</a></p>
-  </section>
-</main>
-<footer class="place"><a href="https://www.google.com/maps/place/Recife,+PE,+Brazil" target="_blank" rel="noopener" aria-label="See Recife, Brazil on the map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg><span>Recife, Brazil</span></a></footer>
-
-<div class="cur me" id="me" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z" fill="#F76240"/></svg><b>you</b></div>
-
-<section class="win" id="winProjects" role="dialog" aria-labelledby="wpT" aria-hidden="true">
-  <div class="win-bar"><div class="lights"><button data-close aria-label="Close window"></button><i></i><i></i></div><span class="win-title" id="wpT">Projects</span></div>
-  <div class="finder" id="finder"></div>
-  <div class="win-foot" id="finderFoot"></div>
-</section>
-<section class="win" id="winSocial" role="dialog" aria-labelledby="wsT" aria-hidden="true">
-  <div class="win-bar"><div class="lights"><button data-close aria-label="Close window"></button><i></i><i></i></div><span class="win-title" id="wsT">Socials</span></div>
-  <ul class="soc" id="socList"></ul>
-</section>
-
-<div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
-  <div class="bar"><span style="font-family:'Homemade Apple',cursive;font-size:16px;color:var(--ink)">Flávia Maria</span><button id="closeCase">close ✕</button></div>
-  <div class="case-in" id="caseBody"></div>
-</div>
-
-<script>
-{
-/* ===== SOCIALS: update here (email and LinkedIn when you have them) ===== */
-const SOCIALS = [
-  { name:'WhatsApp', handle:'message me', url:'https://wa.me/5581982872830?text=' + encodeURIComponent('Hi Flávia! I saw your portfolio and would love to talk.'), bg:'#25D366',
-    icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>' },
-  { name:'Instagram', handle:'@flavidsg', url:'https://instagram.com/flavidsg', bg:'#D6457A',
-    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>' },
-  { name:'Email', handle:'flaviamsara@gmail.com', url:'mailto:flaviamsara@gmail.com', bg:'#5E7159',
-    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>' },
-  { name:'LinkedIn', handle:'flamakesdesign', url:'https://www.linkedin.com/in/flamakesdesign', bg:'#0A66C2',
-    icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>' }
-];
-document.getElementById('socList').innerHTML = SOCIALS.map(s => s.url
-  ? `<li><a href="${s.url}" target="_blank" rel="noopener"><span class="ico" style="background:${s.bg}">${s.icon}</span>${s.name}<small>${s.handle}</small></a></li>`
-  : `<li><span class="row-s"><span class="ico" style="background:${s.bg}">${s.icon}</span>${s.name}<small>${s.handle}</small></span></li>`).join('');
-const WA = SOCIALS[0].url;
-document.querySelectorAll('.wa-link').forEach(a => { a.href = WA; a.target = '_blank'; a.rel = 'noopener'; });
-
-/* ===== projects ===== */
-const projects = [
-  { id:'thamy-silva', feat:true, name:'Thamy Silva', line:'Personal brand for a real estate agent', bg:'#6F6B3A', logo:'img/logos/thamy-silva.png', imgs:['img/thamy-silva.jpg','img/thamy-silva-papelaria.jpg'], extra:['img/desk/thamy-cartao.jpg'], result:`A professional, approachable brand that speaks to a younger audience, without the usual luxury clichés.`,
-    brief:'Thamy is a real estate agent who wanted to look more professional, without the over-the-top luxury many agents rely on. She speaks to a younger audience.',
-    idea:'The wordmark uses a geometric typeface with rounded edges, which feels close and approachable. The symbol joins a T and an S and also reads as a river and a plant: organic and simple, with no gold and no excess.' },
-  { id:'jay-kooper', feat:true, name:'Jay Kooper', line:'Eyewear store with a bird for a signature', bg:'#1C1C1C', logo:'img/logos/jay.png', imgs:['img/p/jay-1.jpg','img/p/jay-2.jpg','img/p/jay-3.jpg'], result:`A modern, timeless brand with a symbol that stands on its own, from a shopping bag to a cap.`,
-    brief:'An eyewear brand that wanted to be modern and timeless, without falling back on a literal pair of glasses as a symbol.',
-    idea:'The name Jay reminded me of the jay bird. A clean, line-drawn jay became the symbol: it works on any application, feels modern and stays timeless.' },
-  { id:'recife-garden', feat:true, name:'Recife Garden', line:'A garden center with the look of a garden', bg:'#3B5326', logo:'img/logos/recife-garden.png', imgs:['img/p/rg-1.jpg','img/p/rg-2.jpg','img/p/rg-3.jpg','img/p/rg-4.jpg','img/recife-garden-selos.jpg'], result:`A brand that feels modern and established at the same time, with a geometric system that carries authority.`,
-    brief:'Recife Garden sells all kinds of plants and flowers. They wanted to feel modern, but also show that they have been around for a while: a balance between modernity and tradition.',
-    idea:'Organic, natural shapes usually feel new and young. So I went the other way: the leaves and the RG monogram are built from geometric lines. That brings authority and seriousness, while the brand still looks modern.' },
-  { id:'papelaria-fofa', feat:true, name:'Cloud Papelaria Fofa', line:'A cute stationery shop, light as a cloud', bg:'#E58BB0', logo:'img/logos/papelaria.png', imgs:['img/p/papelaria-1.jpg','img/p/papelaria-2.jpg'], result:`A cheerful, cute brand that feels as light and friendly as the shop itself.`,
-    brief:'A stationery shop that wanted a brand that felt cute, modern and fun.',
-    idea:'The shop is called Cloud, so the logo became a soft, happy cloud, drawn in one continuous hand-lettered line.' },
-  { id:'degusty', feat:true, name:'Degusty', line:'Açaí and ice cream shop with a toucan mascot', bg:'#4B1B6B', logo:'img/logos/degusty.png', imgs:['img/p/degusty-1.jpg','img/p/degusty-2.jpg'], result:`A playful, memorable brand with a mascot that stands out from the usual açaí shops.`,
-    brief:'An açaí and ice cream shop that wanted to stand out.',
-    idea:'I wanted to move away from the obvious açaí bowl or ice cream cup. Instead, the symbol is a hungry toucan enjoying its food: Brazilian, playful and easy to remember.' },
-  { id:'marrom-glace', name:'Marrom Glacê', line:'Sweet shop with a classic, cozy feel', bg:'#F4EAD8', logo:'img/logos/marrom.png', imgs:['img/p/marrom-1.jpg','img/p/marrom-2.jpg'], result:`A refreshed brand that looks current, while longtime customers still recognize the shop they love.`,
-    brief:`Marrom Glacê is a sweet shop that has been around for a long time. They wanted to feel more modern without losing their character, and without changing their old logo too much.`,
-    idea:`I kept the original color palette and stayed as close as possible to the logo people already knew, refining the type and details so the brand feels current while keeping its tradition.` },
-  { id:'kenoma', name:'Kenoma', line:'Restaurant with a wagon-wheel symbol', bg:'#A24E2D', logo:'img/logos/kenoma.png', imgs:['img/p/kenoma-1.jpg','img/p/kenoma-2.jpg'], result:`A serious, timeless brand rooted in local history and built to last.`,
-    brief:`A restaurant named after Kenoma, a 1998 Brazilian film connected to their town. They wanted a brand that felt trustworthy and traditional: serious, never silly, and able to last for many years.`,
-    idea:`The symbol comes from the film: a wheel, a nod to the perpetual motion machine at the heart of the story. Paired with a classic serif, it gives the restaurant a solid, timeless presence.` },
-  { id:'leonato', name:'Leonato Burguer', line:'Burger joint with a hungry Greek god', bg:'#1E1A8C', logo:'img/logos/leonato.png', imgs:['img/p/leonato-1.jpg','img/p/leonato-2.jpg'], result:`A fun, irreverent brand with a character people remember.`,
-    brief:`A burger joint with a Greek aesthetic that wanted something really playful and fun.`,
-    idea:`I drew a Greek god biting into a burger. The clash is the joke: burgers never existed back then. Framed in a circle, it works like a classic emblem, the way famous coffee brands use a single character.` },
-  { id:'olhar-real', name:'Olhar Real', line:'Optical store with a touch of gold', bg:'#2F3542', logo:'img/logos/olhar.png', imgs:['img/p/olhar-1.jpg','img/p/olhar-2.jpg'], result:`An elegant, modern brand that conveys trust and quality.`,
-    brief:`An optical store that wanted a brand that felt serious and modern.`,
-    idea:`An elegant serif wordmark with a small diamond, plus an R monogram for signage. Gold details add value without feeling heavy.` },
-  { id:'padoca-jeri', name:'Padoca Jeri', line:'Bakery inspired by sunrise and wheat fields', bg:'#3B342B', logo:'img/logos/jeri.png', imgs:['img/p/jeri-1.jpg','img/p/jeri-2.jpg'], result:`A classic, detailed brand with the charm of a traditional bakery.`,
-    brief:`A bakery that wanted something more classic, carefully thought out and full of detail.`,
-    idea:`The symbol is inspired by old stained-glass windows: a sunrise, wheat and a cup of coffee drawn in fine lines inside an arch. Modern in execution, but classic at heart.` },
-  { id:'du-bono', name:'Dū Boño', line:'Pizzeria with a rustic, hand-stamped look', bg:'#E7A92E', logo:'img/logos/dubono.png', imgs:['img/p/dubono-3.jpg','img/p/dubono-1.jpg','img/p/dubono-2.jpg'], result:`A rustic yet modern brand where the name alone does all the talking.`,
-    brief:`A pizzeria that wanted a rustic and modern brand, with no symbol, just a strong name.`,
-    idea:`The wordmark has a hand-stamped, worn texture that feels rustic and handmade, balanced by clean spacing and a simple PIZZARIA line underneath.` },
-  { id:'resolve-modas', name:'Resolve Modas', line:'Clothing store with a bold yellow attitude', bg:'#F2DC00', dark:true, logo:'img/logos/resolve.png', imgs:['img/p/resolve-1.jpg','img/p/resolve-2.jpg'], result:`A bold, accessible brand that speaks directly to the people who shop there.`,
-    brief:`A popular clothing store whose customers look for good deals and promotions.`,
-    idea:`Strong colors that shout sale, with a fun, modern lettering that feels friendly and accessible to the people who shop there.` },
-  { id:'lai', name:'Lai Design', line:'Commercial architecture studio', bg:'#1F2A44', logo:'img/logos/lai.png', imgs:['img/p/lai-1.jpg','img/p/lai-2.jpg'], result:`A modernized brand with a friendlier lion that still honors the studio's history.`,
-    brief:`A rebrand for an architecture studio that already had a lion in its logo. They wanted to modernize the brand and make the lion feel friendlier.`,
-    idea:`I redrew the lion with clean geometric lines, so it keeps its strength but feels lighter and more modern, and paired it with a simple, contemporary typeface.` },
-  { id:'costa-stay', name:'Costa Stay', line:'Seaside stay', bg:'#224B5B', logo:'img/logos/costa-stay.png', imgs:['img/costa-stay.jpg'], result:`One coastal brand that brings all the properties together under the same identity.`,
-    brief:`A real estate agent owns a few properties on the southern coast of Pernambuco and wanted one brand to bring them together on Instagram.`,
-    idea:`The symbol is a minimalist coral: organic and coastal, it ties all the properties to the sea they share.` },
-  { id:'delg', name:"D'elg Sabores", line:'Family gastronomy', bg:'#8E3E24', logo:'img/logos/delg.png', imgs:[], result:`A warm, welcoming brand that puts flavor and family first.`,
-    brief:`A family-run restaurant. The focus is not modernity but flavor and good taste, with a close, intimate feel for families.`,
-    idea:`The lettering looks like it was painted with a small brush, warm and personal, which helps the brand speak to families.` }
-];
-const photos = p => [...p.imgs, ...(p.extra || []), 'logo'].slice(0, 4);
-const pola = (p, src, i) => `<span class="pola" data-pos="${i}"><span class="ph" style="${src === 'logo' ? `background:${p.bg}` : `background-image:url('${src}')`}">${src === 'logo' ? `<img src="${p.logo}" alt="">` : ''}</span></span>`;
-document.getElementById('list').innerHTML = projects.filter(p => p.feat).map(p => `<button class="row" data-id="${p.id}"><span class="thumb" style="background:${p.bg}"><img src="${p.logo}" alt=""></span><span><b>${p.name}</b><span>${p.line}</span></span><span class="stack" aria-hidden="true">${photos(p).map((src, i) => pola(p, src, i)).join('')}</span></button>`).join('');
-document.querySelectorAll('#list .row').forEach(row => {
-  let timer;
-  const cards = () => [...row.querySelectorAll('.pola')];
-  const shuffle = () => {
-    const cs = cards(), n = cs.length, top = cs.find(c => c.dataset.pos === '0');
-    if (!top || n < 2) return;
-    top.classList.add('out');
-    setTimeout(() => {
-      cs.forEach(c => { c.dataset.pos = (Number(c.dataset.pos) - 1 + n) % n; });
-      top.classList.remove('out');
-    }, 900);
-  };
-  row.addEventListener('pointerenter', () => { clearInterval(timer); timer = setInterval(shuffle, 2600); setTimeout(shuffle, 900); });
-  row.addEventListener('pointerleave', () => clearInterval(timer));
-});
-document.getElementById('moreProjects').addEventListener('click', e => { e.stopPropagation(); openWin('projects'); });
-document.getElementById('finder').innerHTML = projects.map(p => `<button class="fi" data-id="${p.id}"><span class="tile" style="background:${p.bg}"><img src="${p.logo}" alt=""></span><b>${p.name}</b><small>${p.line}</small></button>`).join('');
-document.getElementById('finderFoot').textContent = projects.length + ' items';
-
-const caseEl = document.getElementById('case'), body = document.getElementById('caseBody');
-const openCase = id => {
-  const p = projects.find(x => x.id === id); if (!p) return;
-  body.innerHTML = `<h3 id="caseTitle">${p.name}</h3><p class="case-line">${p.line}</p>${p.brief ? `<div class="story"><div><b>The brief</b><p>${p.brief}</p></div><div><b>The idea</b><p>${p.idea}</p></div><div><b>The result</b><p>${p.result}</p></div></div>` : ''}${p.imgs.map(i => `<img src="${i}" alt="${p.name} brand applications" loading="lazy">`).join('') || `<div style="background:${p.bg};border-radius:10px;height:280px;display:grid;place-items:center;margin:18px 0"><img src="${p.logo}" alt="${p.name} logo" style="width:46%;margin:0"></div>`}`;
-  caseEl.classList.add('open'); caseEl.scrollTop = 0; document.body.style.overflow = 'hidden';
-};
-document.addEventListener('click', e => { const r = e.target.closest('.row,.fi'); if (r) openCase(r.dataset.id); });
-const closeCaseEl = () => { caseEl.classList.remove('open'); document.body.style.overflow = ''; };
-document.getElementById('closeCase').addEventListener('click', closeCaseEl);
-
-/* ===== mac windows ===== */
-const wins = { projects:[document.getElementById('winProjects'), document.getElementById('btnProjects')], social:[document.getElementById('winSocial'), document.getElementById('btnSocial')] };
-const closeWin = k => { const [w, b] = wins[k]; w.classList.remove('open'); w.setAttribute('aria-hidden', 'true'); b.setAttribute('aria-expanded', 'false'); };
-const openWin = k => {
-  const [w, b] = wins[k]; const r = b.getBoundingClientRect();
-  if (k === 'social') {
-    const W = 280, small = innerWidth <= 760;
-    w.style.left = (small ? (innerWidth - W) / 2 : Math.max(10, Math.min(innerWidth - W - 10, r.left + r.width / 2 - W / 2))) + 'px';
-    w.style.top = small ? 'auto' : Math.min(innerHeight - w.offsetHeight - 10, r.bottom + 14) + 'px';
-    w.style.bottom = small ? '14px' : 'auto';
-    w.style.setProperty('--ox', '50%'); w.style.setProperty('--oy', '0%');
-  }
-  w._tx = 0; w._ty = 0; w.style.translate = '';
-  w.classList.add('open'); w.setAttribute('aria-hidden', 'false'); b.setAttribute('aria-expanded', 'true');
-  w.querySelector('[data-close]').focus({ preventScroll: true });
-};
-Object.keys(wins).forEach(k => {
-  const [w, b] = wins[k];
-  b.addEventListener('click', e => { e.stopPropagation(); w.classList.contains('open') ? closeWin(k) : openWin(k); });
-  w.querySelector('[data-close]').addEventListener('click', () => closeWin(k));
-  w.addEventListener('pointerdown', () => { Object.values(wins).forEach(([o]) => o.style.zIndex = 70); w.style.zIndex = 71; });
-  /* drag window by its title bar */
-  const bar = w.querySelector('.win-bar'); let on = false, sx = 0, sy = 0;
-  w._tx = 0; w._ty = 0;
-  bar.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; on = true; bar.setPointerCapture(e.pointerId); sx = e.clientX - w._tx; sy = e.clientY - w._ty; });
-  bar.addEventListener('pointermove', e => { if (!on) return; w._tx = e.clientX - sx; w._ty = e.clientY - sy; w.style.translate = `${w._tx}px ${w._ty}px`; });
-  bar.addEventListener('pointerup', () => on = false);
-});
-document.addEventListener('pointerdown', e => {
-  Object.keys(wins).forEach(k => { const [w, b] = wins[k]; if (w.classList.contains('open') && !w.contains(e.target) && !b.contains(e.target) && !caseEl.contains(e.target)) closeWin(k); });
-});
-addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  if (caseEl.classList.contains('open')) return closeCaseEl();
-  Object.keys(wins).forEach(closeWin);
-});
-
-/* ===== music: a soft lo-fi loop made right here in the browser ===== */
-const btnMusic = document.getElementById('btnMusic');
-let actx, master, timer, playing = false, step = 0, nextT = 0;
-const mtof = m => 440 * 2 ** ((m - 69) / 12);
-const chords = [[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]]; /* Fmaj7 Em7 Dm7 Cmaj7 */
-const beat = 60 / 72;
-const setupAudio = () => {
-  actx = new (window.AudioContext || window.webkitAudioContext)();
-  master = actx.createGain(); master.gain.value = 0;
-  const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1900;
-  master.connect(lp); lp.connect(actx.destination);
-  const buf = actx.createBuffer(1, actx.sampleRate * 2, actx.sampleRate), d = buf.getChannelData(0);
-  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < .0007 ? .5 : .015);
-  const vinyl = actx.createBufferSource(), vg = actx.createGain(); vinyl.buffer = buf; vinyl.loop = true; vg.gain.value = .35;
-  vinyl.connect(vg); vg.connect(master); vinyl.start();
-};
-const note = (f, t, dur, type, vol, att) => {
-  const o = actx.createOscillator(), g = actx.createGain();
-  o.type = type; o.frequency.value = f; o.detune.value = (Math.random() - .5) * 10;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + att); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .05);
-};
-const schedule = () => {
-  while (nextT < actx.currentTime + .35) {
-    const bar = Math.floor(step / 8), ch = chords[bar % 4], s = step % 8;
-    if (s === 0) ch.forEach((m, i) => note(mtof(m), nextT + i * .012, beat * 4.3, 'triangle', .045, .35));
-    if (s === 0 || s === 5) note(mtof(ch[0] - 12), nextT, beat * 1.9, 'sine', .14, .02);
-    if (s % 2 === 1 || Math.random() < .25) if (Math.random() < .55) note(mtof(ch[Math.floor(Math.random() * 4)] + 12), nextT + (Math.random() * .05), beat * 1.3, 'sine', .05, .015);
-    nextT += beat / 2; step++;
-  }
-};
-btnMusic.addEventListener('click', () => {
-  if (!actx) setupAudio();
-  playing = !playing;
-  btnMusic.setAttribute('aria-pressed', playing); btnMusic.dataset.tip = playing ? 'music · on' : 'music';
-  btnMusic.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
-  clearInterval(timer);
-  if (playing) { actx.resume(); nextT = actx.currentTime + .08; schedule(); timer = setInterval(schedule, 90); master.gain.cancelScheduledValues(actx.currentTime); master.gain.setTargetAtTime(.8, actx.currentTime, .5); }
-  else { master.gain.cancelScheduledValues(actx.currentTime); master.gain.setTargetAtTime(0, actx.currentTime, .2); }
-});
-
-/* ===== little pop when hovering desk pieces (browsers only allow sound after the first click) ===== */
-let sfx;
-const wakeSfx = () => { if (!sfx) sfx = new (window.AudioContext || window.webkitAudioContext)(); if (sfx.state !== 'running') sfx.resume(); };
-addEventListener('pointerdown', wakeSfx, { passive: true }); addEventListener('keydown', wakeSfx);
-/* each desk object has its own little sound, made right here (no audio files) */
-const rndP = (a, b) => a + Math.random() * (b - a);
-let NB;
-const env = (g, t, v, att, dur) => { g.setValueAtTime(.0001, t); g.exponentialRampToValueAtTime(v, t + att); g.exponentialRampToValueAtTime(.0001, t + dur); };
-const noise = (t, dur, type, freq, q, vol, att = .005) => {
-  if (!NB) { NB = sfx.createBuffer(1, sfx.sampleRate * 1.5, sfx.sampleRate); const d = NB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-  const s = sfx.createBufferSource(), f = sfx.createBiquadFilter(), g = sfx.createGain();
-  s.buffer = NB; f.type = type; f.frequency.value = freq; f.Q.value = q; env(g.gain, t, vol, att, dur);
-  s.connect(f); f.connect(g); g.connect(sfx.destination); s.start(t, Math.random() * .6); s.stop(t + dur + .02); return f;
-};
-const tone = (t, f0, f1, dur, type, vol, att = .01) => {
-  const o = sfx.createOscillator(), g = sfx.createGain();
-  o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * .7);
-  env(g.gain, t, vol, att, dur); o.connect(g); g.connect(sfx.destination); o.start(t); o.stop(t + dur + .02);
-};
-const SFX = {
-  notebook: t => { for (let i = 0; i < 6; i++) noise(t + i * rndP(.03, .055), .09, 'bandpass', rndP(2200, 5200), .8, rndP(.06, .14)); },
-  pencil: t => { for (let i = 0; i < 7; i++) noise(t + i * .05 + rndP(0, .015), .045, 'highpass', rndP(3500, 6500), .7, .07, .012); },
-  flower: t => [1568, 2093, 2637, 3136].forEach((f, i) => tone(t + i * .07, f, f, .45, 'sine', .045)),
-  postit: t => { noise(t, .07, 'bandpass', 1700, 1, .13); tone(t, 190, 95, .09, 'sine', .07); },
-  tray: t => [1180, 2650, 4130, 5600].forEach((f, i) => tone(t, f, f * .998, 1.1 - i * .22, 'sine', .07 / (i + 1), .003)),
-  candle: t => {
-    const f = noise(t, .8, 'lowpass', 700, .6, .05, .12); f.frequency.linearRampToValueAtTime(1100, t + .8);
-    for (let i = 0; i < 9; i++) noise(t + rndP(0, .7), .025, 'highpass', rndP(1200, 4500), 1, rndP(.08, .22), .002);
-  },
-  cat: t => {
-    const o = sfx.createOscillator(), f = sfx.createBiquadFilter(), g = sfx.createGain(), p = rndP(.9, 1.15);
-    o.type = 'sawtooth'; f.type = 'bandpass'; f.Q.value = 1.6;
-    o.frequency.setValueAtTime(520 * p, t); o.frequency.linearRampToValueAtTime(880 * p, t + .13); o.frequency.linearRampToValueAtTime(560 * p, t + .45);
-    f.frequency.setValueAtTime(800, t); f.frequency.linearRampToValueAtTime(1600, t + .13); f.frequency.linearRampToValueAtTime(900, t + .45);
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.09, t + .06); g.gain.setValueAtTime(.09, t + .3); g.gain.exponentialRampToValueAtTime(.0001, t + .48);
-    o.connect(f); f.connect(g); g.connect(sfx.destination); o.start(t); o.stop(t + .5);
-  },
-  bow: t => { const f = noise(t, .45, 'bandpass', 500, 1.3, .1, .16); f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(2800, t + .4); },
-  earphones: t => [659, 784, 988, 784].forEach((f, i) => tone(t + i * .11, f, f, .16, 'square', .016)),
-  pop: t => { const f = rndP(520, 720); tone(t, f, f * .45, .12, 'sine', .13, .008); }
-};
-const sfxName = pc => {
-  const img = pc.querySelector('img'); if (img) { const m = img.getAttribute('src').match(/([a-z]+)\.png$/); if (m && SFX[m[1]]) return m[1]; }
-  if (pc.classList.contains('postit')) return 'postit';
-  if (pc.querySelector('svg')) return 'pencil';
-  return 'pop';
-};
-/* real recorded sounds (sfx/*.mp3); the made-up ones above are only a fallback */
-const FILES = { notebook: 'paper', candle: 'fire', cat: 'cat', pencil: 'pencil', flower: 'wand', bow: 'princess', postit: 'click', tray: 'click', earphones: 'click' };
-const BUF = {}; let sfxLoading = false;
-const loadSfx = () => {
-  if (sfxLoading || !sfx) return; sfxLoading = true;
-  [...new Set(Object.values(FILES))].forEach(n => fetch('sfx/' + n + '.mp3').then(r => r.arrayBuffer()).then(a => sfx.decodeAudioData(a)).then(b => { BUF[n] = b; }).catch(() => {}));
-};
-addEventListener('pointerdown', loadSfx, { passive: true });
-const play = name => {
-  if (!sfx || sfx.state !== 'running') return; loadSfx();
-  const b = BUF[FILES[name]];
-  if (b) { const src = sfx.createBufferSource(), g = sfx.createGain(); g.gain.value = .55; src.buffer = b; src.playbackRate.value = rndP(.97, 1.03); src.connect(g); g.connect(sfx.destination); src.start(); return; }
-  (SFX[name] || SFX.pop)(sfx.currentTime + .005);
-};
-document.querySelectorAll('#desk .pc').forEach(pc => {
-  const name = sfxName(pc); let last = 0;
-  pc.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || pc._user || performance.now() - last < 450) return; last = performance.now(); play(name); });
-});
-
-/* ===== draggable desk ===== */
-let z = 10;
-const setOff = (pc, x, y) => { pc._dx = x; pc._dy = y; pc.style.setProperty('--dx', x + 'px'); pc.style.setProperty('--dy', y + 'px'); };
-document.querySelectorAll('#desk .pc').forEach(pc => {
-  pc._dx = 0; pc._dy = 0; let sx = 0, sy = 0;
-  pc.addEventListener('pointerdown', e => {
-    if (innerWidth <= 760) return;
-    pc._user = true; pc.setPointerCapture(e.pointerId); pc.classList.add('drag', 'sel'); pc.style.zIndex = ++z;
-    document.querySelectorAll('#desk .pc.sel').forEach(o => o !== pc && o.classList.remove('sel'));
-    sx = e.clientX - pc._dx; sy = e.clientY - pc._dy;
-  });
-  pc.addEventListener('pointermove', e => { if (pc._user) setOff(pc, e.clientX - sx, e.clientY - sy); });
-  const end = () => { pc._user = false; pc.classList.remove('drag'); };
-  pc.addEventListener('pointerup', end); pc.addEventListener('pointercancel', end);
-});
-
-/* ===== cursors ===== */
-const me = document.getElementById('me'), fla = document.getElementById('fla');
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; me.style.opacity = 1; me.style.transform = `translate(${e.clientX + 10}px, ${e.clientY + 10}px)`; }, { passive: true });
-document.addEventListener('pointerleave', () => me.style.opacity = 0);
-
-/* Flávia's cursor behaves like a real hand: goes to something, stops, fiddles, sometimes picks a piece up and moves it */
-const rnd = (a, b) => a + Math.random() * (b - a);
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-let fx = innerWidth * .72, fy = innerHeight * .64;
-const place = () => fla.style.transform = `translate(${fx - 1}px, ${fy + scrollY - 1}px)`;
-const away = () => scrollY > innerHeight * .55 || innerWidth <= 760 || document.hidden;
-
-const moveTo = (tx, ty, carry, speed = 1) => new Promise(res => {
-  const sx = fx, sy = fy, dist = Math.hypot(tx - sx, ty - sy) || 1;
-  const dur = Math.min(2600, 500 + dist * rnd(1.4, 2)) / speed;
-  const bend = rnd(-.2, .2) * dist, cx = (sx + tx) / 2 - (ty - sy) / dist * bend, cy = (sy + ty) / 2 + (tx - sx) / dist * bend;
-  const t0 = performance.now();
-  const tick = now => {
-    const t = Math.min(1, (now - t0) / dur), e = ease(t), j = Math.sin(t * Math.PI) * 1.4;
-    fx = (1 - e) ** 2 * sx + 2 * (1 - e) * e * cx + e * e * tx + Math.sin(now / 23) * j;
-    fy = (1 - e) ** 2 * sy + 2 * (1 - e) * e * cy + e * e * ty + Math.cos(now / 29) * j;
-    place(); carry && carry();
-    t < 1 ? requestAnimationFrame(tick) : res();
-  };
-  requestAnimationFrame(tick);
-});
-const go = async (tx, ty) => {
-  const d = Math.hypot(tx - fx, ty - fy);
-  if (d > 220) { const k = rnd(.04, .09); await moveTo(tx + (tx - fx) * k, ty + (ty - fy) * k); await moveTo(tx, ty, null, 1.6); }
-  else await moveTo(tx, ty);
-};
-const idle = ms => new Promise(res => {
-  const ox = fx, oy = fy, t0 = performance.now(), a = rnd(0, 6), r = rnd(.6, 2.2);
-  const tick = now => {
-    const t = now - t0;
-    fx = ox + Math.sin(t / 310 + a) * r + Math.sin(t / 97) * .4; fy = oy + Math.cos(t / 270 + a) * r * .7 + Math.cos(t / 113) * .4;
-    place(); t < ms ? requestAnimationFrame(tick) : res();
-  };
-  requestAnimationFrame(tick);
-});
-const clampX = x => Math.max(30, Math.min(innerWidth - 30, x)), clampY = y => Math.max(70, Math.min(innerHeight - 50, y));
-const dragPiece = async pc => {
-  fla.classList.add('press'); await sleep(rnd(110, 200));
-  if (pc._user) { fla.classList.remove('press'); return; }
-  pc.classList.add('drag'); pc.style.zIndex = ++z;
-  const ox = pc._dx, oy = pc._dy, sx = fx, sy = fy, a = rnd(0, 6.283), d = rnd(25, 70);
-  await moveTo(clampX(sx + Math.cos(a) * d), clampY(sy + Math.sin(a) * d), () => setOff(pc, ox + fx - sx, oy + fy - sy), .6);
-  await sleep(rnd(90, 220)); pc.classList.remove('drag'); fla.classList.remove('press');
-};
-const click = async () => { fla.classList.add('press'); await sleep(rnd(70, 120)); fla.classList.remove('press'); };
-const life = async () => {
-  place();
-  while (true) {
-    if (away()) { await sleep(500); continue; }
-    const pcs = [...document.querySelectorAll('#desk .pc')].filter(p => p.offsetParent && !p._user);
-    if (pcs.length && Math.random() < .65) {
-      const pc = pcs[Math.floor(Math.random() * pcs.length)], b = pc.getBoundingClientRect(), cr = document.querySelector('.center').getBoundingClientRect();
-      if (b.left + b.width / 2 > cr.left && b.left + b.width / 2 < cr.right && b.top + b.height / 2 > cr.top && b.top + b.height / 2 < cr.bottom) { await sleep(200); continue; }
-      await go(clampX(b.left + b.width * rnd(.3, .7)), clampY(b.top + b.height * rnd(.3, .7)));
-      await idle(rnd(200, 650));
-      if (Math.random() < .3) await dragPiece(pc); else if (Math.random() < .3) await click();
-      await idle(rnd(1400, 3600));
-    } else {
-      const c = document.querySelector('.center').getBoundingClientRect(), m = 34, side = Math.floor(Math.random() * 4);
-      const spot = [
-        [rnd(c.left, c.right), c.top - rnd(m, m + 50)],
-        [rnd(c.left, c.right), c.bottom + rnd(m, m + 50)],
-        [c.left - rnd(m, m + 70), rnd(c.top, c.bottom)],
-        [c.right + rnd(m, m + 70), rnd(c.top, c.bottom)]
-      ][side];
-      await go(clampX(spot[0]), clampY(spot[1]));
-      await idle(rnd(1800, 4000));
-    }
-  }
-};
-if (!still) life(); else fla.style.display = 'none';
-}
-</script>
-</body>
+    <script src="static/script.js"></script>
+  </body>
 </html>
